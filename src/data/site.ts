@@ -36,6 +36,7 @@ export interface Project {
 
 export interface SkillGroup {
   category: string;
+  summary: string;
   skills: string[];
 }
 
@@ -67,19 +68,41 @@ export const siteData = {
   },
 
   skills: [
-    { category: "Languages", skills: ["JavaScript", "TypeScript", "PHP", "SQL", "Python"] },
-    { category: "Backend", skills: ["Node.js", "Express.js", "NestJS", "Laravel", "Symfony", "REST APIs"] },
-    { category: "Frontend", skills: ["React", "Next.js", "Vue.js", "Livewire", "Blade", "Tailwind CSS"] },
+    {
+      category: "Languages",
+      summary: "PHP for Laravel and Symfony, JavaScript and TypeScript for React, and Python for my machine learning project.",
+      skills: ["JavaScript", "TypeScript", "PHP", "SQL", "Python"],
+    },
+    {
+      category: "Backend",
+      summary: "REST APIs for FilmLauncher in Node.js and for Gempacked in Symfony, plus client apps in Laravel.",
+      skills: ["Node.js", "Express.js", "NestJS", "Laravel", "Symfony", "REST APIs"],
+    },
+    {
+      category: "Frontend",
+      summary: "React screens for FilmLauncher, and Livewire and Blade dashboards for Laravel clients.",
+      skills: ["React", "Next.js", "Vue.js", "Livewire", "Blade", "Tailwind CSS"],
+    },
     {
       category: "Databases & Search",
+      summary: "MongoDB indexes and aggregation on FilmLauncher. Elasticsearch over 40K+ products on Gempacked.",
       skills: ["MongoDB", "MySQL", "PostgreSQL", "Elasticsearch", "Mongoose", "Eloquent", "Doctrine"],
     },
-    { category: "Queues & Caching", skills: ["Redis", "BullMQ", "RabbitMQ", "WebSockets", "Laravel Reverb"] },
+    {
+      category: "Queues & Caching",
+      summary: "BullMQ workers process video on FilmLauncher. Laravel Reverb runs real time chat for client apps.",
+      skills: ["Redis", "BullMQ", "RabbitMQ", "WebSockets", "Laravel Reverb"],
+    },
     {
       category: "Integrations",
+      summary: "Mux for streaming on FilmLauncher, Braintree for Gempacked checkout, Vonage for RoundHere.",
       skills: ["Mux Video API", "HLS Streaming", "Stripe", "Braintree", "PayPal", "Vonage", "OpenAI API", "Webhooks"],
     },
-    { category: "DevOps & Tools", skills: ["Docker", "GitLab CI/CD", "Git", "VPS", "cPanel"] },
+    {
+      category: "DevOps & Tools",
+      summary: "GitLab CI/CD pipelines, and deployments to VPS and cPanel servers.",
+      skills: ["Docker", "GitLab CI/CD", "Git", "VPS", "cPanel"],
+    },
   ] satisfies SkillGroup[],
 
   experiences: [

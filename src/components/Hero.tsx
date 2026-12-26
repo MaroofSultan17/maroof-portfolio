@@ -1,284 +1,117 @@
-import { useEffect, useState } from "react";
-import { FiArrowDown, FiDownload, FiGithub, FiLinkedin, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
-import type { IconType } from "react-icons";
-import { SiElasticsearch, SiLaravel, SiMongodb, SiNodedotjs, SiRabbitmq, SiReact, SiRedis, SiSymfony } from "react-icons/si";
+import { FiArrowDown, FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
 import { siteData } from "@/data/site";
 
 const { personal } = siteData;
+const [firstName, lastName] = personal.name.split(" ");
 
-export const nav = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
+const facts = [
+  { text: "2.5+ years building products", dot: "bg-yellow", position: "left-[13%] top-[18%]" },
+  { text: "Gempacked, 40K+ products", dot: "bg-red", position: "left-0 top-[34%]" },
+  { text: "FilmLauncher at Buggcy", dot: "bg-blue", position: "right-[7%] top-[20%]" },
+  { text: "Open to opportunities", dot: "bg-teal", position: "right-0 top-[37%]" },
 ];
 
-const ORBIT = 48;
-const chips: { icon?: IconType; label: string; color: string; angle: number }[] = [
-  { icon: SiNodedotjs, label: "Node.js", color: "#5fa04e", angle: 232 },
-  { label: "BullMQ", color: "currentColor", angle: 270 },
-  { icon: SiReact, label: "React", color: "#61dafb", angle: 307 },
-  { icon: SiRedis, label: "Redis", color: "#ff4438", angle: 345 },
-  { icon: SiSymfony, label: "Symfony", color: "currentColor", angle: 18 },
-  { icon: SiRabbitmq, label: "RabbitMQ", color: "#ff6600", angle: 66 },
-  { icon: SiMongodb, label: "MongoDB", color: "#47a248", angle: 101 },
-  { icon: SiElasticsearch, label: "Elasticsearch", color: "#00bfb3", angle: 135 },
-  { icon: SiLaravel, label: "Laravel", color: "#ff2d20", angle: 166 },
+const socials = [
+  { icon: FiGithub, href: personal.github, label: "GitHub" },
+  { icon: FiLinkedin, href: personal.linkedin, label: "LinkedIn" },
 ];
-
-function ThemeToggle() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
-  const toggle = () => {
-    document.documentElement.classList.toggle("dark", !dark);
-    try {
-      localStorage.setItem("ms-theme", dark ? "light" : "dark");
-    } catch {}
-    setDark(!dark);
-  };
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="grid h-12 w-12 place-items-center rounded-full border-2 border-line text-fg hover:border-fg transition-colors"
-    >
-      {dark ? <FiSun className="h-5 w-5" /> : <FiMoon className="h-5 w-5" />}
-    </button>
-  );
-}
 
 function Portrait() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[230px] sm:max-w-[400px] lg:max-w-[500px]">
-      <div
-        className="spin-slow absolute inset-[9%] rounded-full [background:conic-gradient(var(--blue)_0_33%,var(--yellow)_0_66%,var(--red)_0)]"
-        aria-hidden="true"
-      />
+    <div className="portrait relative mx-auto w-[min(86vw,400px)] lg:absolute lg:bottom-0 lg:left-[53%] lg:w-[min(76svh,620px)] lg:-translate-x-1/2">
       <img
         src="/maroof-sultan.webp"
         alt="Portrait of Maroof Sultan"
         width={480}
         height={480}
-        fetchPriority="high"
-        className="absolute inset-[11%] h-[78%] w-[78%] rounded-full border-[6px] border-bg object-cover"
+        className="h-auto w-full"
       />
-
-      {chips.map(({ icon: Icon, label, color, angle }, i) => {
-        const radians = (angle * Math.PI) / 180;
-        return (
-          <span
-            key={label}
-            className="group absolute -translate-x-1/2 -translate-y-1/2 hover:z-10 focus-within:z-10"
-            style={{ left: `${50 + ORBIT * Math.cos(radians)}%`, top: `${50 + ORBIT * Math.sin(radians)}%` }}
-          >
-            <span
-              role="img"
-              aria-label={label}
-              tabIndex={0}
-              className="float relative grid h-10 min-w-10 sm:h-14 sm:min-w-14 cursor-default place-items-center rounded-2xl border border-line bg-surface px-2 shadow-xl shadow-black/20 transition-colors hover:border-fg/40 focus:outline-none focus-visible:border-blue"
-              style={{ animationDelay: `${(i * 0.7) % 4}s` }}
-            >
-              <span
-                className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-fg px-2.5 py-1 text-xs font-semibold text-bg opacity-0 shadow-lg transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
-                aria-hidden="true"
-              >
-                {label}
-              </span>
-              {Icon ? (
-                <Icon className="h-5 w-5 sm:h-7 sm:w-7" style={{ color }} aria-hidden="true" />
-              ) : (
-                <span className="text-[11px] sm:text-sm font-bold" style={{ color }} aria-hidden="true">
-                  {label}
-                </span>
-              )}
-            </span>
-          </span>
-        );
-      })}
-
-      <div
-        className="float absolute left-[-6%] top-[34%] hidden sm:block rounded-2xl border border-line bg-surface px-4 py-3 shadow-xl shadow-black/20"
-        style={{ animationDelay: "0.9s" }}
-      >
-        <p className="text-2xl font-bold text-fg">2.5+ yrs</p>
-        <p className="text-sm text-muted">building products</p>
-      </div>
-      <div
-        className="float absolute right-[-8%] bottom-[18%] hidden sm:flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 shadow-xl shadow-black/20"
-        style={{ animationDelay: "2.1s" }}
-      >
-        <span className="h-2.5 w-2.5 rounded-full bg-[#34d399]" aria-hidden="true" />
-        <span className="text-sm font-semibold text-fg">Open to opportunities</span>
-      </div>
     </div>
   );
 }
 
-function useActiveSection() {
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            setActive(`#${e.target.id}`);
-          }
-        }),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    ["top", ...nav.map((n) => n.href.slice(1))].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        observer.observe(el);
-      }
-    });
-    return () => observer.disconnect();
-  }, []);
-  return active;
-}
-
-export function Navbar() {
-  const [open, setOpen] = useState(false);
-  const active = useActiveSection();
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
+function Facts() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-        <a href="#top" className="text-xl font-bold tracking-tight text-fg">
-          Maroof Sultan
-        </a>
-        <nav aria-label="Sections" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {nav.map(({ href, label }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  aria-current={active === href ? "true" : undefined}
-                  className={`relative py-2 text-lg font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-blue after:transition-transform after:duration-300 ${
-                    active === href ? "text-fg after:scale-x-100" : "text-muted hover:text-fg after:scale-x-0"
-                  }`}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            className="grid h-12 w-12 place-items-center rounded-full border-2 border-line text-fg lg:hidden"
+    <div className="hidden lg:block">
+      <svg className="portrait-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M43 36 C 36 22 22 24 15 35" />
+        <path d="M64.5 35 C 71 20 91 18 90 38" />
+      </svg>
+      <ul>
+        {facts.map(({ text, dot, position }) => (
+          <li
+            key={text}
+            className={`fact absolute flex items-center gap-2.5 whitespace-nowrap rounded-full border border-line bg-bg px-4 py-2.5 text-[15px] font-medium text-fg ${position}`}
           >
-            {open ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav aria-label="Sections" className="border-t border-line/60 px-5 pb-6 pt-2 lg:hidden">
-          <ul>
-            {nav.map(({ href, label }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active === href ? "true" : undefined}
-                  className={`block py-3 text-2xl font-semibold ${active === href ? "text-blue" : "text-fg"}`}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </header>
+            <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 export default function Hero() {
   return (
-    <div className="flex min-h-[calc(100svh-5rem)] flex-col">
-      <section
-        id="top"
-        className="scroll-mt-20 flex flex-1 flex-col-reverse items-center gap-8 py-8 sm:gap-10 sm:py-10 lg:flex-row lg:justify-between lg:gap-16"
-      >
-        <div className="rise max-w-2xl" style={{ animationDelay: "120ms" }}>
-          <h1>
-            <span className="block text-lg sm:text-xl font-semibold text-blue">
-              {personal.name}, {personal.role}
-            </span>
-            <span className="mt-4 block text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight text-fg">
-              I build the products that keep streaming, payments and stores running.
-            </span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-muted">
-            Full stack work with React, Node.js, Laravel and Symfony: interfaces, APIs, queue
-            workers and payment flows for platforms with thousands of users.
-          </p>
+    <section
+      id="top"
+      className="relative flex flex-col pb-8 pt-20 lg:h-svh lg:max-h-[1000px] lg:min-h-[680px] lg:p-0"
+    >
+      <Facts />
+      <Portrait />
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <a href="#projects" className="btn-primary">
-              See my work
-            </a>
-            <a href={personal.cv} download="Maroof_Sultan_Resume.pdf" className="btn-outline">
-              <FiDownload className="h-5 w-5" aria-hidden="true" />
-              Résumé
-            </a>
-          </div>
+      <h1 className="relative -mt-6 text-fg sm:-mt-10 lg:static lg:mt-0">
+        <span className="block text-[clamp(4rem,21vw,7.5rem)] font-extrabold leading-[0.86] tracking-[-0.045em] lg:absolute lg:bottom-[164px] lg:left-0 lg:text-[clamp(5.5rem,9.4vw,8.5rem)]">
+          <span className="block">{firstName} </span>
+          <span className="block">
+            {lastName}
+            <span className="sr-only">, </span>
+          </span>
+        </span>
+        <span className="mt-7 block lg:absolute lg:bottom-[196px] lg:right-0 lg:mt-0 lg:w-[290px]">
+          <span className="block text-[17px] font-semibold text-blue">{personal.role} </span>
+          <span className="mt-2 block text-2xl font-semibold leading-[1.28] tracking-tight [text-wrap:pretty] lg:text-[23px]">
+            I build the products that keep streaming, payments and stores running.
+          </span>
+        </span>
+      </h1>
+      <p className="relative mt-4 text-lg leading-relaxed text-muted lg:absolute lg:right-0 lg:top-[calc(100%-184px)] lg:mt-0 lg:w-[290px] lg:text-[15px]">
+        Full stack work with React, Node.js, Laravel and Symfony: interfaces, APIs, queue workers and payment
+        flows for platforms with thousands of users.
+      </p>
 
-          <div className="mt-8 flex items-center gap-3">
-            {[
-              { icon: FiGithub, href: personal.github, label: "GitHub" },
-              { icon: FiLinkedin, href: personal.linkedin, label: "LinkedIn" },
-            ].map(({ icon: Icon, href, label }) => (
+      <div className="relative mt-8 flex flex-wrap gap-3 lg:absolute lg:bottom-[84px] lg:left-0 lg:mt-0">
+        <a href="#projects" className="btn-primary">
+          See my work
+        </a>
+        <a href={personal.cv} download="Maroof_Sultan_Resume.pdf" className="btn-outline">
+          <FiDownload className="h-5 w-5" aria-hidden="true" />
+          Résumé
+        </a>
+      </div>
+
+      <div className="relative mt-6 flex flex-wrap items-center justify-between gap-x-6 text-[15px] text-muted lg:absolute lg:inset-x-0 lg:bottom-4 lg:mt-0">
+        <a href="#about" className="inline-flex h-11 items-center gap-2 hover:text-fg transition-colors">
+          <FiArrowDown className="h-4 w-4" aria-hidden="true" />
+          Learn more about Maroof
+        </a>
+        <ul className="flex gap-6">
+          {socials.map(({ icon: Icon, href, label }) => (
+            <li key={label}>
               <a
-                key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={label}
-                className="grid h-11 w-11 place-items-center rounded-full text-muted hover:bg-surface hover:text-fg transition-colors"
+                className="inline-flex h-11 items-center gap-2 hover:text-fg transition-colors"
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {label}
               </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="rise w-full lg:w-auto lg:flex-1" style={{ animationDelay: "240ms" }}>
-          <Portrait />
-        </div>
-      </section>
-
-      <a
-        href="#about"
-        className="rise group mb-10 hidden sm:inline-flex items-center gap-4 self-center text-lg font-semibold text-fg"
-        style={{ animationDelay: "400ms" }}
-      >
-        <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-line transition-colors group-hover:border-fg">
-          <FiArrowDown className="h-5 w-5 transition-transform group-hover:translate-y-1" aria-hidden="true" />
-        </span>
-        Learn more about Maroof
-      </a>
-    </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

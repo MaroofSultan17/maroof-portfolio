@@ -1,6 +1,6 @@
 import { FiArrowUp, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { siteData } from "@/data/site";
-import { nav } from "./Hero";
+import { nav } from "./Navbar";
 
 const { personal } = siteData;
 
@@ -12,7 +12,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line py-10">
+    <footer className="border-t border-line pb-28 pt-10">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-lg font-bold text-fg">{personal.name}</p>

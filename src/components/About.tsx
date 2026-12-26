@@ -15,7 +15,7 @@ export default function About() {
   return (
     <Section id="about" title="About me" subtitle="The parts of products people rely on but never see.">
       <div className="grid gap-12 lg:grid-cols-5 lg:gap-16">
-        <div className="reveal lg:col-span-3 space-y-5 text-lg sm:text-xl leading-relaxed text-muted">
+        <div className="lg:col-span-3 space-y-5 text-lg sm:text-xl leading-relaxed text-muted">
           <p>
             I'm a full stack software engineer from Pakistan. For the last 2.5+ years I've built{" "}
             <span className="text-fg font-medium">React interfaces, video pipelines, payment flows and
@@ -39,7 +39,7 @@ export default function About() {
           </p>
         </div>
 
-        <div className="reveal lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 space-y-4">
           <dl className="grid grid-cols-2 gap-4">
             {stats.map((s) => (
               <div key={s.label} className="card p-6">

@@ -13,7 +13,8 @@ npm run dev
 
 - Text, experience, projects and skills: `src/data/site.ts`
 - About and hero copy: `src/components/About.tsx`, `src/components/Hero.tsx`
-- Photo: `public/maroof-sultan.jpg`, résumé: `public/Maroof_Sultan_Resume.pdf`
+- Menu items and their accent colors: `src/components/Navbar.tsx`. Theme colors: `src/index.css`
+- Photo: `public/maroof-sultan.webp` is the hero cutout with no background, `public/maroof-sultan.jpg` is the one search engines read. Résumé: `public/Maroof_Sultan_Resume.pdf`
 - Share preview image: `public/og.png` (1200×630); SEO tags live in `index.html`
 
 ## Contact form

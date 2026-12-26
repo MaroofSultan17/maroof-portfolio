@@ -11,7 +11,7 @@ export default function Education() {
     <Section id="education" title="Education" subtitle="Degrees, certifications and the things I did around them.">
       <div className="grid gap-6 lg:grid-cols-2">
         {education.map((edu, i) => (
-          <article key={edu.degree} className="reveal card p-6 sm:p-8">
+          <article key={edu.degree} className="card p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${accents[i % accents.length]}`}>
                 <FiBookOpen className="h-6 w-6" aria-hidden="true" />
@@ -38,7 +38,7 @@ export default function Education() {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <article className="reveal card p-6 sm:p-8 lg:col-span-2">
+        <article className="card p-6 sm:p-8 lg:col-span-2">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal/15 text-teal">
               <FiAward className="h-6 w-6" aria-hidden="true" />
@@ -55,7 +55,7 @@ export default function Education() {
           </ul>
         </article>
 
-        <article className="reveal card p-6 sm:p-8">
+        <article className="card p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-red/15 text-red">
               <FiStar className="h-6 w-6" aria-hidden="true" />

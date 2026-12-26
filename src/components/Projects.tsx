@@ -167,10 +167,11 @@ function Meta({ project }: { project: Project }) {
 
 export default function Projects() {
   const [featured, ...rest] = siteData.projects;
+  const isLarge = (index: number) => index < 2;
 
   return (
     <Section id="projects" title="Projects" subtitle="Products I've built, contributed to and studied.">
-      <article className="reveal card group grid gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
+      <article className="card group grid gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <Status project={featured} />
@@ -193,21 +194,21 @@ export default function Projects() {
         </div>
       </article>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {rest.map((project) => (
-          <article key={project.id} className="reveal card group flex flex-col overflow-hidden">
-            <Cover project={project} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" />
+      <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {rest.map((project, i) => (
+          <article key={project.id} className={`card group flex flex-col overflow-hidden ${isLarge(i) ? "xl:col-span-2" : ""}`}>
+            <Cover project={project} sizes={isLarge(i) ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"} />
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <Status project={project} />
                 <span className="text-xs text-muted">{project.period}</span>
               </div>
-              <h3 className="mt-4 text-xl font-bold tracking-tight text-fg">{project.title}</h3>
+              <h3 className={`mt-4 font-bold tracking-tight text-fg ${isLarge(i) ? "text-2xl" : "text-xl"}`}>{project.title}</h3>
               <p className="mt-0.5 text-sm font-medium text-blue">{project.subtitle}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-muted line-clamp-3">{project.description}</p>
               <Tech items={project.tech} max={4} />
-              <div className="mt-auto pt-5">
-                <div className="border-t border-line pt-4 text-sm">
+              <div className="mt-auto pt-5 text-[15px]">
+                <div className="border-t border-line pt-4">
                   <ProjectLinks project={project} />
                 </div>
                 <CaseStudy project={project} />

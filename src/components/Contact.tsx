@@ -34,10 +34,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="reveal card grid gap-12 p-6 sm:p-12 lg:grid-cols-2 lg:gap-16">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-16 sm:py-20">
+      <div className="card grid gap-12 p-6 sm:p-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 id="contact-title" className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-fg">
+          <h2 id="contact-title" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-fg">
             Building something that needs to hold up?
           </h2>
           <p className="mt-4 text-xl leading-relaxed text-muted">

@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #4b96ff;
+}
+
 :root {
   --bg: #ffffff;
   --surface: #f3f4f6;
@@ -12,6 +18,13 @@
   --yellow: #e0a800;
   --red: #e53935;
   --teal: #0d9488;
+  --dot: #c9ccd6;
+  --on-accent: #ffffff;
+  --wash: 7%;
+  --accent: var(--blue);
+  --light-x: 50vw;
+  --light-y: 40vh;
+  transition: --accent 0.6s ease;
   color-scheme: light;
 }
 
@@ -25,8 +38,15 @@
   --yellow: #ffd644;
   --red: #ff4545;
   --teal: #5ad1c4;
+  --dot: #3b3e4b;
+  --on-accent: #1f2028;
+  --wash: 10%;
   color-scheme: dark;
 }
+
+[data-accent="yellow"] { --accent: var(--yellow); --on-accent: #1f2028; }
+[data-accent="red"] { --accent: var(--red); }
+[data-accent="teal"] { --accent: var(--teal); }
 
 @layer base {
   html {
@@ -52,42 +72,279 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-fg px-7 py-3.5 text-base font-semibold text-bg transition-transform hover:scale-[1.03] active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-fg bg-fg px-6 py-3.5 text-base font-bold text-bg transition-opacity hover:opacity-90;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-line px-7 py-3.5 text-base font-semibold text-fg transition-colors hover:border-fg;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-line bg-bg px-6 py-3.5 text-base font-bold text-fg transition-colors hover:border-fg;
   }
 
   .card {
-    @apply rounded-3xl bg-surface;
+    @apply rounded-3xl border border-line bg-surface;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card {
+      border-color: transparent;
+      background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        radial-gradient(circle 280px at var(--light-x) var(--light-y), var(--accent), transparent) fixed border-box,
+        linear-gradient(var(--line), var(--line)) border-box;
+    }
   }
 }
 
-.rise {
-  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop-dots,
+.backdrop-lit {
+  background-position: center top;
+  background-size: 26px 26px;
+}
+
+.backdrop-dots {
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.6px);
+}
+
+.backdrop-lit {
+  background-image: radial-gradient(circle, var(--accent) 1.3px, transparent 1.9px);
+  -webkit-mask-image: radial-gradient(circle 230px at var(--light-x) var(--light-y), #000, transparent);
+  mask-image: radial-gradient(circle 230px at var(--light-x) var(--light-y), #000, transparent);
+}
+
+.backdrop-wash {
+  background: radial-gradient(
+    circle 600px at var(--light-x) var(--light-y),
+    color-mix(in srgb, var(--accent) var(--wash), transparent),
+    transparent
+  );
+}
+
+.cursor-ring {
+  position: fixed;
+  left: -10px;
+  top: -10px;
+  z-index: 60;
+  height: 20px;
+  width: 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: scale 0.25s, opacity 0.3s;
+}
+
+.cursor-ring[data-visible="true"] { opacity: 0.85; }
+.cursor-ring[data-large="true"] { scale: 2.1; }
+
+.dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  translate: -50% 110px;
+  visibility: hidden;
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s, visibility 0.4s;
+}
+
+.dock[data-visible="true"] {
+  opacity: 1;
+  translate: -50% 0;
+  visibility: visible;
+}
+
+.dock a {
+  position: relative;
+  display: grid;
+  height: 44px;
+  width: 44px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: translate 0.2s, color 0.2s, background-color 0.3s;
+}
+
+.dock a:hover {
+  color: var(--fg);
+  translate: 0 -4px;
+}
+
+.dock a[aria-current] {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.dock span {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.dock a:hover span,
+.dock a:focus-visible span { opacity: 1; }
+
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 40;
+  display: none;
+  height: 46px;
+  width: 46px;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--bg) 93%, transparent 95%),
+    conic-gradient(var(--accent) var(--progress, 0%), var(--line) 0);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.back-to-top[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 768px) {
+  .back-to-top { display: grid; }
+}
+
+.portrait {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent 97%);
+  mask-image: linear-gradient(#000 70%, transparent 97%);
+}
+
+.portrait img {
+  filter: drop-shadow(1.5px 0 var(--blue)) drop-shadow(-1.5px 0 var(--blue)) drop-shadow(0 -1.5px var(--blue));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.portrait-lines {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  fill: none;
+  animation: draw-lines 1s 0.2s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  opacity: 0.55;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+
+.portrait-lines path { vector-effect: non-scaling-stroke; }
+
+.fact { animation: fact-in 0.5s 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.fact:nth-child(even) { animation-delay: 0.85s; }
+
+@keyframes draw-lines {
+  from { clip-path: inset(0 46% 0 54%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes fact-in {
+  from { opacity: 0; scale: 0.9; }
+  to { opacity: 1; scale: 1; }
+}
+
+.skill-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-panel:has(button:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skill-panel button {
+  display: flex;
+  min-height: 64px;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+  outline: none;
+}
+
+.skill-panel-body { display: none; }
+.skill-panel[data-open="true"] .skill-panel-body { display: block; }
+
+@media (min-width: 1280px) {
+  .skill-panel {
+    flex: 0 0 68px;
+    transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .skill-panel[data-open="true"] { flex-grow: 1; }
+
+  .skill-panel button {
+    position: absolute;
+    inset: 0;
+    width: 66px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .skill-panel button span {
+    rotate: 180deg;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  .skill-panel[data-open="true"] button {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .skill-panel .skill-panel-body {
+    display: block;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .skill-panel[data-open="true"] .skill-panel-body {
+    opacity: 1;
+    transition: opacity 0.4s 0.18s;
+    visibility: visible;
+  }
 }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
-}
-
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-
-.spin-slow {
-  animation: spin 24s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
 }
 
 @supports (animation-timeline: view()) {
@@ -113,6 +370,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .reveal, .float, .spin-slow, .pipeline-stage { animation: none; }
+  .reveal, .pipeline-stage, .portrait-lines, .fact { animation: none; }
+  .cursor-ring { display: none; }
+  :root, .dock, .dock a, .skill-panel { transition: none; }
   .pipeline-pulse { display: none; }
 }

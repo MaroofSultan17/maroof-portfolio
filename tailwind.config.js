@@ -19,6 +19,7 @@ export default {
         yellow: mix("yellow"),
         red: mix("red"),
         teal: mix("teal"),
+        accent: mix("accent"),
       },
     },
   },
